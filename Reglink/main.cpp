@@ -1,10 +1,4 @@
-#include <exception>
-#include <format>
-#include <iostream>
-#include <string>
-#include <string_view>
-#include <vector>
-
+import std;
 import offwinlib;
 
 static void print_usage()

@@ -3,7 +3,7 @@
 #include <Windows.h>
 #include <MsiQuery.h>
 
-#include <string>
+import std;
 
 extern "C" __declspec(dllexport) DWORD __stdcall SignalAndWait(MSIHANDLE handle)
 {

@@ -1,14 +1,7 @@
-#include <exception>
-#include <filesystem>
-#include <format>
-#include <iostream>
-#include <string>
-#include <string_view>
-#include <vector>
+import std;
+import offwinlib;
 
 using namespace std::string_literals;
-
-import offwinlib;
 
 static void print_usage()
 {
@@ -40,7 +33,7 @@ int wmain(int argc, wchar_t* argv[])
 		std::wcout << std::format(L"[+] Directory object created: {}", directory_object) << std::endl;
 
 		std::wcout << std::format(L"[*] Creating junction from {} to {}...", folder_path, directory_object) << std::endl;
-		auto folder_created = owl::junction::create_junction(folder_path, directory_object);
+		auto folder_created = owl::junction::create_junction(folder_path, directory_object).folder_created;
 		std::wcout << std::format(L"[+] Junction created. Folder created: {}", folder_created) << std::endl;
 
 		auto symlink_path = (directory_object + LR"(\)").append(file_name);

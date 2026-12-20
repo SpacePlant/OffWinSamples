@@ -6,23 +6,13 @@
 #include <wil/filesystem.h>
 #include <wil/result.h>
 
-#include <chrono>
-#include <exception>
-#include <filesystem>
-#include <format>
-#include <fstream>
-#include <iostream>
-#include <string>
-#include <string_view>
-#include <thread>
-#include <vector>
-
 #include "resource.h"
+
+import std;
+import offwinlib;
 
 using namespace std::chrono_literals;
 using namespace std::string_literals;
-
-import offwinlib;
 
 static void print_usage()
 {
@@ -50,7 +40,7 @@ int wmain(int argc, wchar_t* argv[])
 
 		auto msi_path = std::wstring{std::filesystem::temp_directory_path()} + owl::misc::generate_uuid() + L".msi";
 		std::wcout << std::format(L"[*] Extracting installer to {}...", msi_path) << std::endl;
-		auto msi_data = owl::misc::get_resource(IDR_RCDATA1);
+		auto msi_data = owl::resource::get_resource(IDR_RCDATA1);
 		std::ofstream msi_file{msi_path, std::ios::binary};
 		msi_file.write(reinterpret_cast<const char*>(msi_data.data()), msi_data.size());
 		msi_file.close();

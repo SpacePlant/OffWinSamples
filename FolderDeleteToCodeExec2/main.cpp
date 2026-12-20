@@ -8,22 +8,12 @@
 #include <wil/result.h>
 #include <wil/stl.h>
 
-#include <algorithm>
-#include <exception>
-#include <filesystem>
-#include <format>
-#include <fstream>
-#include <iostream>
-#include <string_view>
-#include <string>
-#include <thread>
-#include <vector>
-
 #include "resource.h"
 
-using namespace std::string_literals;
-
+import std;
 import offwinlib;
+
+using namespace std::string_literals;
 
 static void print_usage()
 {
@@ -42,7 +32,7 @@ static std::wstring extract_installer()
 {
 	auto msi_path = std::wstring{std::filesystem::temp_directory_path()} + owl::misc::generate_uuid() + L".msi";
 	std::wcout << std::format(L"[*] Extracting installer to {}...", msi_path) << std::endl;
-	auto msi_data = owl::misc::get_resource(IDR_RCDATA1);
+	auto msi_data = owl::resource::get_resource(IDR_RCDATA1);
 	std::ofstream msi_file{msi_path, std::ios::binary};
 	msi_file.write(reinterpret_cast<const char*>(msi_data.data()), msi_data.size());
 	msi_file.close();

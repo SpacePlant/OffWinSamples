@@ -1,17 +1,9 @@
 #include <Windows.h>
 
-#include <exception>
-#include <filesystem>
-#include <format>
-#include <fstream>
-#include <iostream>
-#include <string>
-#include <string_view>
-#include <vector>
+import std;
+import offwinlib;
 
 using namespace std::string_literals;
-
-import offwinlib;
 
 static void print_usage()
 {
