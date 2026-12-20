@@ -2,6 +2,7 @@ import std;
 import offwinlib;
 
 using namespace std::string_literals;
+namespace fs = std::filesystem;
 
 static void print_usage()
 {
@@ -46,7 +47,7 @@ int wmain(int argc, wchar_t* argv[])
 		std::wcout << L"[*] Removing junction..." << std::endl;
 		if (folder_created)
 		{
-			std::filesystem::remove(folder_path);
+			fs::remove(folder_path);
 			std::wcout << L"[+] Junction deleted." << std::endl;
 		}
 		else

@@ -4,6 +4,7 @@ import std;
 import offwinlib;
 
 using namespace std::string_literals;
+namespace fs = std::filesystem;
 
 static void print_usage()
 {
@@ -36,7 +37,7 @@ int wmain(int argc, wchar_t* argv[])
 		auto bait_filename = owl::misc::generate_uuid().substr(0, 8);
 		auto bait_file = bait_folder + LR"(\)" + bait_filename;
 		std::wcout << std::format(L"[*] Creating bait folder/file {}...", bait_file) << std::endl;
-		std::filesystem::create_directory(bait_folder);
+		fs::create_directory(bait_folder);
 		std::ofstream{bait_file}.close();
 		std::wcout << L"[+] Bait folder/file created." << std::endl;
 
