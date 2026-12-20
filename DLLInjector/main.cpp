@@ -1,6 +1,8 @@
 import std;
 import offwinlib;
 
+namespace fs = std::filesystem;
+
 static void print_usage()
 {
 	std::wcout << L"Usage" << std::endl;
@@ -20,7 +22,7 @@ int wmain(int argc, wchar_t* argv[])
 		}
 
 		const auto& command = args[1];
-		auto dll_path = std::wstring(args[2]);
+		auto dll_path = fs::absolute(args[2]).wstring();
 		if (command == L"pid")
 		{
 			auto pid = std::stoi(std::wstring{args[3]});
