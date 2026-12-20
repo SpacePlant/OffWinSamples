@@ -29,6 +29,7 @@ int wmain(int argc, wchar_t* argv[])
 
 		std::wcout << std::format(LR"([*] Loading shellcode from {}...)", shellcode_path) << std::endl;
 		std::ifstream shellcode_file{std::wstring{shellcode_path}, std::ios::binary};
+		shellcode_file.exceptions(std::fstream::failbit | std::fstream::badbit);
 		std::vector<uint8_t> shellcode((std::istreambuf_iterator<char>(shellcode_file)), std::istreambuf_iterator<char>());
 		shellcode_file.close();
 		std::wcout << std::format(LR"([+] {} bytes of shellcode loaded.)", shellcode.size()) << std::endl;

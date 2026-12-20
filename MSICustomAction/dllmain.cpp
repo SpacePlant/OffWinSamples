@@ -5,8 +5,10 @@
 
 import std;
 
-extern "C" __declspec(dllexport) DWORD __stdcall SignalAndWait(MSIHANDLE handle)
+extern "C" DWORD __stdcall SignalAndWait(MSIHANDLE handle)
 {
+	#pragma comment(linker, "/EXPORT:" __FUNCTION__ "=" __FUNCDNAME__)
+
 	// Get event names from properties
 	DWORD buffer_size = 0;
 	wchar_t empty = 0;

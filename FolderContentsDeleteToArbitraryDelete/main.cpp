@@ -38,7 +38,7 @@ int wmain(int argc, wchar_t* argv[])
 		auto bait_file = bait_folder + LR"(\)" + bait_filename;
 		std::wcout << std::format(L"[*] Creating bait folder/file {}...", bait_file) << std::endl;
 		fs::create_directory(bait_folder);
-		std::ofstream{bait_file}.close();
+		std::ofstream{bait_file}.exceptions(std::fstream::failbit | std::fstream::badbit);
 		std::wcout << L"[+] Bait folder/file created." << std::endl;
 
 		std::wcout << L"[*] Setting oplock on bait file..." << std::endl;
